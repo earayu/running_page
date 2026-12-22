@@ -2,6 +2,12 @@ name: Publish GitHub Pages
 
 # Controls when the action will run.
 on:
+  push:
+    branches:
+      - master
+    paths-ignore:
+      - 'README*.md'
+      - 'docs/**'
   workflow_dispatch:
     inputs:
       save_data_in_github_cache:
@@ -52,7 +58,7 @@ jobs:
           persist-credentials: false
 
       - name: Cache Data Files
-        if: inputs.save_data_in_github_cache
+        if: inputs.save_data_in_github_cache == true
         uses: actions/cache@v4
         with:
           path: |
